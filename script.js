@@ -207,6 +207,7 @@
       soundButton.textContent = soundButton.textContent.includes('SFX')
         ? `🔊 SFX: ${state.soundOn ? 'ON' : 'OFF'}`
         : state.soundOn ? '🔊' : '🔇';
+      soundButton.setAttribute('aria-label', state.soundOn ? 'Matikan suara ketikan' : 'Aktifkan suara ketikan');
     };
     updateSoundLabel();
     if (soundButton) {
@@ -338,27 +339,53 @@
     });
 
     const disclaimerModal = document.getElementById('disclaimerModal');
-    const acceptDisclaimerBtn = document.getElementById('acceptDisclaimerBtn');
+    const acceptDisclaimerLink = document.getElementById('acceptDisclaimerLink');
     const openDisclaimerBtn = document.getElementById('openDisclaimerBtn');
-    if (disclaimerModal && !state.disclaimerAccepted) {
+    const closeDisclaimerBtn = document.getElementById('closeDisclaimerBtn');
+    const startCampaignBtn = document.getElementById('startCampaignBtn');
+
+    function openDisclaimerModal(targetUrl = 'game.html') {
+      if (!disclaimerModal) return;
+      if (acceptDisclaimerLink) acceptDisclaimerLink.setAttribute('href', targetUrl);
       disclaimerModal.classList.remove('hidden');
       disclaimerModal.classList.add('flex');
+      // Kunci scroll halaman belakang agar fokus tetap di dalam dialog modal
+      document.body.classList.add('overflow-hidden');
+      if (acceptDisclaimerLink) {
+        setTimeout(() => acceptDisclaimerLink.focus(), 10);
+      }
     }
-    if (openDisclaimerBtn && disclaimerModal) {
-      openDisclaimerBtn.addEventListener('click', () => {
-        disclaimerModal.classList.remove('hidden');
-        disclaimerModal.classList.add('flex');
+
+    function closeDisclaimerModal() {
+      if (!disclaimerModal || disclaimerModal.classList.contains('hidden')) return;
+      disclaimerModal.classList.add('hidden');
+      disclaimerModal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    if (startCampaignBtn) {
+      startCampaignBtn.addEventListener('click', () => openDisclaimerModal('game.html'));
+    }
+    if (openDisclaimerBtn) {
+      openDisclaimerBtn.addEventListener('click', () => openDisclaimerModal('game.html'));
+    }
+    if (closeDisclaimerBtn) {
+      closeDisclaimerBtn.addEventListener('click', closeDisclaimerModal);
+    }
+    if (disclaimerModal) {
+      disclaimerModal.addEventListener('click', event => {
+        if (event.target === disclaimerModal) closeDisclaimerModal();
       });
     }
-    if (acceptDisclaimerBtn && disclaimerModal) {
-      acceptDisclaimerBtn.addEventListener('click', () => {
+    if (acceptDisclaimerLink) {
+      acceptDisclaimerLink.addEventListener('click', () => {
         state.disclaimerAccepted = true;
         saveState();
-        disclaimerModal.classList.add('hidden');
-        disclaimerModal.classList.remove('flex');
-        playSuccessSound();
       });
     }
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDisclaimerModal();
+    });
 
     renderHomeData();
 
@@ -989,17 +1016,21 @@ LSB Payload  : ${stegoResult.lsbPayload}`, 'text-cyber-cyan font-bold'
       gameData = await fetchResponse.json();
     } catch (error) {
       console.error('Gagal memuat levels.json:', error);
-      const mainElement = document.querySelector('main');
-      if (mainElement) {
-        mainElement.innerHTML = `
-          <div class="mx-auto max-w-xl rounded-2xl border border-rose-500/50 bg-cyber-panel p-6 text-center text-slate-200 space-y-3">
-            <h2 class="font-mono-code text-lg font-bold text-rose-400">Gagal Memuat Data Level</h2>
-            <p class="text-sm text-slate-300">
-              Gagal memuat data level. Jalankan dengan local server:
-              <code class="rounded bg-black/50 px-2 py-0.5 text-cyber-neon">python3 -m http.server 8080</code>
-            </p>
-          </div>
-        `;
+      const cardsEl = document.getElementById('campaignCards');
+      const errorHtml = `
+        <div class="col-span-full mx-auto max-w-xl rounded-2xl border border-rose-500/50 bg-cyber-panel p-6 text-center text-slate-200 space-y-3">
+          <h2 class="font-mono-code text-lg font-bold text-rose-400">Gagal Memuat Data Level</h2>
+          <p class="text-sm text-slate-300">
+            Gagal memuat data level. Jalankan dengan local server:
+            <code class="rounded bg-black/50 px-2 py-0.5 text-cyber-neon">python3 -m http.server 8080</code>
+          </p>
+        </div>
+      `;
+      if (cardsEl) {
+        cardsEl.innerHTML = errorHtml;
+      } else {
+        const mainElement = document.querySelector('main');
+        if (mainElement) mainElement.innerHTML = errorHtml;
       }
       return;
     }
