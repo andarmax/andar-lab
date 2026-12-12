@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ETHICAL HACKER: ZERO TO HERO — Menu Utama</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            cyber: {
+              bg: '#050a08',
+              panel: '#0a1410',
+              card: '#071a12',
+              border: '#17382b',
+              neon: '#00ff88',
+              cyan: '#00e5ff',
+              warn: '#ffb800',
+              amber: '#f59e0b',
+              amberBg: '#1a1205',
+              danger: '#ff3366'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+    .scanlines {
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
+      background-size: 100% 4px;
+    }
+    .neon-glow { text-shadow: 0 0 10px rgba(0, 255, 136, 0.55); }
+    .neon-box { box-shadow: 0 0 20px rgba(0, 255, 136, 0.12); }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 dark:bg-cyber-bg dark:text-slate-100 min-h-screen relative overflow-x-hidden transition-colors duration-200">
+  <canvas id="matrixCanvas" class="fixed inset-0 pointer-events-none opacity-15 dark:opacity-25 z-0"></canvas>
+  <div class="fixed inset-0 pointer-events-none scanlines opacity-0 dark:opacity-40 z-0"></div>
+
+  <!-- Navbar -->
+  <header class="relative z-10 border-b border-slate-300 dark:border-cyber-border bg-white/80 dark:bg-cyber-bg/85 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-emerald-600 dark:bg-cyber-neon/15 border border-emerald-500/40 dark:border-cyber-border flex items-center justify-center font-mono-code font-bold text-white dark:text-cyber-neon">
+          &gt;_
+        </div>
+        <div>
+          <h1 class="font-mono-code font-bold text-sm sm:text-base tracking-wider text-emerald-700 dark:text-cyber-neon">ETHICAL HACKER: ZERO TO HERO</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">AegisSec Virtual Cyber Lab • Agen: <span id="navPlayerName" class="font-semibold">Andar</span></p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 flex-wrap">
+        <button data-nav-tab="home" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-emerald-600 text-white dark:bg-cyber-neon/20 dark:text-cyber-neon border border-emerald-500/40 dark:border-cyber-neon/40">Beranda</button>
+        <button data-nav-tab="ethics" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-cyber-panel">Kode Etik Hacker</button>
+        <button data-nav-tab="leaderboard" class="tab-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-cyber-panel">Leaderboard</button>
+        <button id="themeToggleBtn" title="Ganti Mode Gelap/Terang" class="px-2.5 py-1.5 rounded-lg text-xs font-mono-code border border-slate-300 dark:border-cyber-border hover:bg-slate-200 dark:hover:bg-cyber-panel">🌓 Tema</button>
+        <button id="soundToggleBtn" title="Suara Ketikan" class="px-2.5 py-1.5 rounded-lg text-xs font-mono-code border border-slate-300 dark:border-cyber-border hover:bg-slate-200 dark:hover:bg-cyber-panel">🔊 SFX: ON</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-4 py-8">
+    <!-- TAB: HOME -->
+    <section id="tab-home" class="space-y-8">
+      <!-- Hero -->
+      <div class="rounded-2xl border border-slate-300 dark:border-cyber-border bg-white/90 dark:bg-cyber-panel/90 p-6 sm:p-8 neon-box">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-4 max-w-2xl">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono-code bg-emerald-100 text-emerald-800 dark:bg-cyber-neon/10 dark:text-cyber-neon border border-emerald-500/30 dark:border-cyber-neon/30">
+              ● SIMULASI LAB LEGAL &amp; EDUKATIF
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight">
+              Dari Mahasiswa IT Menjadi <span class="text-emerald-600 dark:text-cyber-neon neon-glow">Ethical Hacker</span>
+            </h2>
+            <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+              Di simulasi ini kamu main sebagai <strong>Andar</strong>, anak IT yang lagi magang audit keamanan di lab virtual <strong>AegisSec</strong>. Ada 5 kasus fiktif yang harus kamu beresin dari tahap pengumpulan info (recon) sampai nyari flag terakhir.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="game.html" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-emerald-600 hover:bg-emerald-500 text-white dark:bg-cyber-neon dark:hover:bg-emerald-300 dark:text-cyber-bg transition shadow-lg">
+                ▶ Mulai Misi Campaign
+              </a>
+              <button id="openDisclaimerBtn" class="px-4 py-3 rounded-xl text-sm font-medium border border-slate-300 dark:border-cyber-border hover:bg-slate-200 dark:hover:bg-cyber-card transition">
+                ⚠️ Baca Disclaimer Etika
+              </button>
+            </div>
+          </div>
+
+          <!-- Player Status Card -->
+          <div class="w-full lg:w-80 rounded-xl border border-slate-300 dark:border-cyber-border bg-slate-50 dark:bg-cyber-bg/90 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-mono-code uppercase text-slate-500 dark:text-slate-400">Status Agen</span>
+              <span id="homeRankBadge" class="px-2.5 py-0.5 rounded-full text-xs font-mono-code font-bold bg-emerald-100 text-emerald-800 dark:bg-cyber-neon/15 dark:text-cyber-neon">Script Kiddie</span>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs font-mono-code mb-1">
+                <span>Total XP</span>
+                <span id="homeXpText" class="font-bold text-emerald-600 dark:text-cyber-neon">0 XP</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-cyber-border overflow-hidden">
+                <div id="homeXpBar" class="h-full bg-emerald-500 dark:bg-cyber-neon transition-all duration-500" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="pt-1 flex items-center justify-between text-xs text-slate-600 dark:text-slate-400">
+              <span>Misi Selesai: <strong id="homeCompletedCount">0/5</strong></span>
+              <span>Badge: <strong id="homeBadgeCount">0/5</strong></span>
+            </div>
+            <!-- Koleksi Badge -->
+            <div id="badge-list" class="flex flex-wrap gap-1.5 pt-1"></div>
+            <div class="pt-2 border-t border-slate-200 dark:border-cyber-border flex gap-2">
+              <input id="playerNameInput" type="text" maxlength="20" placeholder="Nama agen (Andar)" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg bg-white dark:bg-cyber-panel border border-slate-300 dark:border-cyber-border focus:outline-none focus:border-emerald-500 dark:focus:border-cyber-neon" />
+              <button id="saveNameBtn" class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-slate-800 text-white dark:bg-cyber-border dark:text-cyber-neon hover:opacity-90">Simpan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Campaign Levels Preview -->
+      <div>
+        <h3 class="text-lg font-bold font-mono-code mb-4 flex items-center gap-2 text-emerald-700 dark:text-cyber-neon">
+          <span>//</span> PETA MISI CAMPAIGN (5 LEVEL)
+        </h3>
+        <div id="campaignCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB: KODE ETIK HACKER -->
+    <section id="tab-ethics" class="hidden space-y-6">
+      <div class="rounded-2xl border border-slate-300 dark:border-cyber-border bg-white/90 dark:bg-cyber-panel/90 p-6 sm:p-8 space-y-6">
+        <div>
+          <span class="text-xs font-mono-code text-emerald-600 dark:text-cyber-neon uppercase tracking-wider">AegisSec Code of Conduct</span>
+          <h2 class="text-2xl font-bold mt-1">Kode Etik Ethical Hacker (5 Aturan Utama)</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2">
+            Seorang Ethical Hacker (White Hat) menggunakan keahlian teknis untuk melindungi sistem dan masyarakat. Tanpa etika, keahlian yang sama bisa berubah menjadi pelanggaran hukum.
+          </p>
+        </div>
+        <div id="ethicsList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB: LEADERBOARD -->
+    <section id="tab-leaderboard" class="hidden space-y-6">
+      <div class="rounded-2xl border border-slate-300 dark:border-cyber-border bg-white/90 dark:bg-cyber-panel/90 p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-2xl font-bold">Leaderboard Lokal Agen</h2>
+            <p class="text-sm text-slate-600 dark:text-slate-400">Peringkat tersimpan secara lokal di browser Anda (localStorage).</p>
+          </div>
+          <button id="resetProgressBtn" class="px-3 py-2 rounded-lg text-xs font-mono-code border border-rose-500/50 text-rose-600 dark:text-cyber-danger hover:bg-rose-500/10">
+            Reset Progres Saya
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="border-b border-slate-300 dark:border-cyber-border font-mono-code text-xs uppercase text-slate-500 dark:text-slate-400">
+                <th class="py-3 px-3">#</th>
+                <th class="py-3 px-3">Agen</th>
+                <th class="py-3 px-3">Rank</th>
+                <th class="py-3 px-3 text-right">XP</th>
+                <th class="py-3 px-3 text-right">Level Selesai</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody" class="divide-y divide-slate-200 dark:divide-cyber-border/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Disclaimer Modal -->
+  <div id="disclaimerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="max-w-lg w-full rounded-2xl border border-amber-500/50 dark:border-cyber-amber/50 bg-white dark:bg-cyber-panel p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center gap-3 text-amber-600 dark:text-cyber-warn">
+        <span class="text-2xl">⚠️</span>
+        <h3 class="text-lg font-bold font-mono-code">DISCLAIMER ETIKA &amp; KEAMANAN</h3>
+      </div>
+      <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-200 bg-amber-50 dark:bg-cyber-warn/10 border border-amber-500/30 rounded-xl p-4 font-medium">
+        "Game ini hanya untuk edukasi. Jangan pernah meretas sistem tanpa izin tertulis. Selalu ikuti kode etik hacker: Dapatkan izin, Jangan merusak data, Laporkan temuan."
+      </p>
+      <p class="text-xs text-slate-500 dark:text-slate-400">
+        Seluruh domain (seperti <code class="font-mono-code">target-corp.lab</code>), hash, email, dan file log di dalam game ini bersifat fiktif dan berjalan 100% di sandbox browser Anda.
+      </p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="acceptDisclaimerBtn" class="px-5 py-2.5 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-500 text-white dark:bg-cyber-neon dark:text-cyber-bg">
+          Saya Mengerti &amp; Setuju
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

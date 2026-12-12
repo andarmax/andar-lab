@@ -1,0 +1,371 @@
+{
+  "gameTitle": "ETHICAL HACKER: ZERO TO HERO",
+  "protagonist": "Andar",
+  "agency": "AegisSec Lab",
+  "ranks": [
+    { "name": "Script Kiddie", "minXp": 0, "color": "#94a3b8" },
+    { "name": "Junior Pentester", "minXp": 100, "color": "#38bdf8" },
+    { "name": "Security Analyst", "minXp": 250, "color": "#a78bfa" },
+    { "name": "Ethical Hacker", "minXp": 450, "color": "#00ff88" },
+    { "name": "Master", "minXp": 700, "color": "#fbbf24" }
+  ],
+  "ethicsRules": [
+    {
+      "id": 1,
+      "title": "Dapatkan Izin Tertulis (Authorization)",
+      "description": "Selalu miliki surat tugas atau izin tertulis (Rules of Engagement) sebelum menguji sistem apa pun. Pengujian tanpa izin adalah tindakan ilegal."
+    },
+    {
+      "id": 2,
+      "title": "Jangan Merusak atau Mengubah Data (Do No Harm)",
+      "description": "Hindari tindakan yang dapat menyebabkan downtime, menghapus data, atau merusak integritas sistem target."
+    },
+    {
+      "id": 3,
+      "title": "Hormati Privasi & Kerahasiaan (Confidentiality)",
+      "description": "Jika menemukan data sensitif atau pribadi selama pengujian, jangan menyalin, menyebarkan, atau memanfaatkannya."
+    },
+    {
+      "id": 4,
+      "title": "Laporkan Temuan Secara Bertanggung Jawab (Responsible Disclosure)",
+      "description": "Dokumentasikan celah keamanan beserta langkah perbaikannya secara jelas dan laporkan langsung kepada pemilik sistem."
+    },
+    {
+      "id": 5,
+      "title": "Patuhi Hukum & Edukasi Berkelanjutan (Legality)",
+      "description": "Gunakan keahlian keamanan siber hanya untuk melindungi sistem, mematuhi hukum yang berlaku, dan mengedukasi komunitas."
+    }
+  ],
+  "levels": [
+    {
+      "id": 1,
+      "code": "LVL-01",
+      "title": "Reconnaissance & OSINT",
+      "subtitle": "Footprinting & Scanning pada target-corp.lab",
+      "xpReward": 120,
+      "badge": {
+        "id": "recon_specialist",
+        "name": "Recon Specialist",
+        "icon": "radar",
+        "desc": "Berhasil memetakan subdomain, port terbuka, dan jejak OSINT target-corp.lab."
+      },
+      "briefing": "Selamat datang di AegisSec Lab, Andar! Klien kita, Target Corp, memberi izin tertulis untuk mengaudit domain lab mereka: target-corp.lab. Temukan subdomain tersembunyi, port berisiko yang terbuka, dan email admin yang bocor di data publik.",
+      "hints": [
+        "Mulai dengan mengetik 'whois target-corp.lab' dan 'scan target-corp.lab' di terminal.",
+        "Ketik 'ls' untuk melihat file hasil OSINT, lalu baca isinya dengan 'cat osint_employees.txt'.",
+        "Subdomain tersembunyi adalah dev.target-corp.lab, port tidak aman yang terbuka adalah 8080, dan email admin adalah budi.santoso@target-corp.lab."
+      ],
+      "virtualFiles": {
+        "readme_l1.txt": "=== BRIEFING TUGAS LEVEL 1 ===\nTarget: target-corp.lab\nIzin: ROE-2026-001 (Valid)\nLangkah:\n1. Gunakan 'whois target-corp.lab' untuk info domain.\n2. Gunakan 'scan target-corp.lab' untuk enum port & subdomain.\n3. Periksa file OSINT publik di direktori ini.",
+        "osint_employees.txt": "=== PUBLIC OSINT DUMP (LINKEDIN / GITHUB) ===\n- Rina Wijaya | HR Manager | rina@target-corp.lab\n- Budi Santoso | DevOps Admin | budi.santoso@target-corp.lab (Note: sering push config dev ke repo publik!)\n- Dimas Pratama | Marketing | dimas@target-corp.lab"
+      },
+      "whoisData": {
+        "target-corp.lab": "Domain Name: TARGET-CORP.LAB\nRegistry Domain ID: LAB-994821\nRegistrar: CyberLab Virtual Registrar\nCreation Date: 2024-03-15T08:00:00Z\nAdmin Contact: IT Security Team (sec@target-corp.lab)\nName Server: ns1.target-corp.lab [10.10.14.2]\nIP Range: 10.10.14.0/24\nSubdomain Hints (DNS Zone): www, mail, dev.target-corp.lab"
+      },
+      "scanData": {
+        "target-corp.lab": "Starting Virtual Port & Subdomain Scanner on target-corp.lab (10.10.14.10)...\n[SUBDOMAIN FOUND] www.target-corp.lab -> 10.10.14.10\n[SUBDOMAIN FOUND] mail.target-corp.lab -> 10.10.14.12\n[SUBDOMAIN FOUND] dev.target-corp.lab -> 10.10.14.99 (HIDDEN STAGING!)\n\nPORT     STATE SERVICE    VERSION\n22/tcp   open  ssh        OpenSSH 8.9p1\n80/tcp   open  http       nginx 1.24.0\n443/tcp  open  https      nginx 1.24.0\n8080/tcp open  http-proxy Dev Dashboard (Exposed!)\n\nScan selesai: 4 port terbuka ditemukan.",
+        "dev.target-corp.lab": "Scanning dev.target-corp.lab (10.10.14.99)...\nPORT     STATE SERVICE\n8080/tcp open  http-proxy (Unencrypted Staging Panel - Debug Mode ON)"
+      },
+      "challenge": {
+        "type": "multi-input",
+        "fields": [
+          {
+            "id": "subdomain",
+            "label": "Subdomain staging tersembunyi",
+            "placeholder": "contoh: staging.target-corp.lab",
+            "answer": "dev.target-corp.lab"
+          },
+          {
+            "id": "port",
+            "label": "Port berisiko yang terekspos (angka saja)",
+            "placeholder": "contoh: 21",
+            "answer": "8080"
+          },
+          {
+            "id": "email",
+            "label": "Email DevOps Admin dari data OSINT",
+            "placeholder": "contoh: user@target-corp.lab",
+            "answer": "budi.santoso@target-corp.lab"
+          }
+        ]
+      },
+      "mitigation": {
+        "title": "Pelajaran & Cara Mitigasi: Reconnaissance & OSINT",
+        "summary": "Informasi kecil yang tersebar di DNS publik, port terbuka, dan media sosial dapat dirangkai penyerang untuk memetakan celah masuk.",
+        "steps": [
+          "Batasi akses subdomain internal/staging (dev.target-corp.lab) menggunakan VPN atau IP Whitelist agar tidak bisa diakses publik.",
+          "Tutup port yang tidak diperlukan di firewall (seperti port 8080 debug) dan matikan mode debug di server.",
+          "Terapkan kesadaran OSINT bagi karyawan agar tidak mengunggah kredensial, struktur server, atau konfigurasi internal ke repositori publik."
+        ]
+      }
+    },
+    {
+      "id": 2,
+      "code": "LVL-02",
+      "title": "Web Hacking & Mitigation",
+      "subtitle": "Analisis Celah SQL Injection & XSS di Lab Virtual",
+      "xpReward": 150,
+      "badge": {
+        "id": "bug_fixer",
+        "name": "Bug Fixer",
+        "icon": "shield-check",
+        "desc": "Berhasil mengidentifikasi celah SQLi & XSS serta memilih mitigasi kode yang tepat."
+      },
+      "briefing": "Portal staging dev.target-corp.lab memiliki dua modul uji coba rentan: Form Login dan Kolom Komentar. Uji payload aman di simulator lab, lalu pilih cara perbaikan (mitigasi) yang benar bagi developer.",
+      "hints": [
+        "Gunakan tombol 'Uji Payload Simulasi' di panel Lab Web atau baca 'cat web_audit.txt' di terminal.",
+        "Untuk SQL Injection, developer wajib memisahkan query SQL dari input pengguna menggunakan Prepared Statements.",
+        "Untuk XSS, developer wajib melakukan HTML Output Encoding dan menerapkan Content Security Policy (CSP)."
+      ],
+      "virtualFiles": {
+        "web_audit.txt": "=== CATATAN AUDIT KODE SUMBER ===\n1. login.php:\n   $query = \"SELECT * FROM users WHERE user='\" . $_POST['user'] . \"'\";\n   -> Rentan SQL Injection! Input langsung digabung ke string SQL.\n\n2. comment.js:\n   div.innerHTML = userComment;\n   -> Rentan Cross-Site Scripting (XSS)! HTML/Script dirender mentah."
+      },
+      "challenge": {
+        "type": "quiz-mitigation",
+        "questions": [
+          {
+            "id": "sqli_fix",
+            "prompt": "1. Bagaimana cara terbaik memperbaiki celah SQL Injection pada login.php?",
+            "options": [
+              { "value": "a", "text": "Menghapus kata 'SELECT' menggunakan str_replace biasa" },
+              { "value": "b", "text": "Menggunakan Parameterized Queries / Prepared Statements" },
+              { "value": "c", "text": "Menyembunyikan form login dengan CSS display: none" }
+            ],
+            "answer": "b"
+          },
+          {
+            "id": "xss_fix",
+            "prompt": "2. Bagaimana cara mencegah serangan XSS pada kolom komentar?",
+            "options": [
+              { "value": "a", "text": "Menggunakan textContent / HTML Output Encoding + Content Security Policy (CSP)" },
+              { "value": "b", "text": "Mengubah warna teks komentar menjadi hijau" },
+              { "value": "c", "text": "Menggunakan innerHTML tanpa validasi agar lebih cepat" }
+            ],
+            "answer": "a"
+          }
+        ]
+      },
+      "mitigation": {
+        "title": "Pelajaran & Cara Mitigasi: SQL Injection & XSS",
+        "summary": "Jangan pernah mempercayai input dari pengguna (Never Trust User Input). Validasi dan sanitasi harus dilakukan di sisi server maupun klien.",
+        "steps": [
+          "Gunakan Parameterized Queries (Prepared Statements) atau ORM modern sehingga input user selalu diperlakukan sebagai data, bukan perintah SQL.",
+          "Gunakan textContent alih-alih innerHTML saat menampilkan teks user, serta lakukan HTML escaping di backend.",
+          "Aktifkan header Content-Security-Policy (CSP) dan HttpOnly cookie untuk membatasi eksekusi skrip berbahaya."
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "code": "LVL-03",
+      "title": "Password Cracking Lab",
+      "subtitle": "Simulasi Dictionary Attack pada Hash Buatan",
+      "xpReward": 150,
+      "badge": {
+        "id": "hash_buster",
+        "name": "Hash Buster",
+        "icon": "key",
+        "desc": "Berhasil memecahkan hash password lemah di lab dan memahami pentingnya hashing kuat."
+      },
+      "briefing": "Tim audit menemukan file backup hash MD5 fiktif dari server staging. Gunakan perintah 'ls', 'cat hashes.txt', dan 'crack [hash]' di terminal untuk menguji seberapa cepat password lemah bisa dibobol dengan dictionary attack.",
+      "hints": [
+        "Ketik 'cat hashes.txt' untuk melihat daftar hash MD5 fiktif.",
+        "Salin salah satu hash dan jalankan 'crack <hash>' di terminal, misalnya: crack lab_hash_4b7e1d02_backup",
+        "Pecahkan ketiga hash tersebut agar bisa memasukkan password aslinya di form misi."
+      ],
+      "virtualFiles": {
+        "hashes.txt": "=== FICTIONAL LAB PASSWORD HASHES (SIMULATED) ===\nuser_admin   : lab_hash_9f8a2c10_admin\nuser_backup  : lab_hash_4b7e1d02_backup\nuser_intern  : lab_hash_7c3f8a91_intern",
+        "wordlist.txt": "password\n123456\nadmin123\nqwerty2025\nrahasia123\nCyberS3cur3!2026"
+      },
+      "crackDictionary": {
+        "lab_hash_9f8a2c10_admin": "admin123",
+        "lab_hash_4b7e1d02_backup": "password",
+        "lab_hash_7c3f8a91_intern": "123456"
+      },
+      "challenge": {
+        "type": "multi-input",
+        "fields": [
+          {
+            "id": "pass_admin",
+            "label": "Password hasil crack untuk user_admin",
+            "placeholder": "hasil crack...",
+            "answer": "admin123"
+          },
+          {
+            "id": "pass_backup",
+            "label": "Password hasil crack untuk user_backup",
+            "placeholder": "hasil crack...",
+            "answer": "password"
+          },
+          {
+            "id": "pass_intern",
+            "label": "Password hasil crack untuk user_intern",
+            "placeholder": "hasil crack...",
+            "answer": "123456"
+          }
+        ]
+      },
+      "mitigation": {
+        "title": "Pelajaran & Cara Mitigasi: Keamanan Password",
+        "summary": "Algoritma hash cepat seperti MD5 atau SHA1 tanpa salt dapat dipecahkan dalam hitungan milidetik menggunakan wordlist.",
+        "steps": [
+          "Gunakan algoritma hashing khusus password yang lambat dan memiliki salt otomatis seperti Argon2id atau bcrypt.",
+          "Terapkan kebijakan password kuat (minimal 12 karakter, passphrase unik) dan blokir password umum (common password list).",
+          "Wajibkan Multi-Factor Authentication (MFA) agar kebocoran password saja tidak cukup untuk mengambil alih akun."
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "code": "LVL-04",
+      "title": "Social Engineering Defense",
+      "subtitle": "Identifikasi 5 Email Masuk: Aman vs Phishing",
+      "xpReward": 180,
+      "badge": {
+        "id": "phish_hunter",
+        "name": "Phish Hunter",
+        "icon": "mail-warning",
+        "desc": "Berhasil menyaring 5 email simulasi dan membedakan phishing dari email sah."
+      },
+      "briefing": "Karyawan Target Corp menerima 5 email mencurigakan pagi ini. Periksa pengirim, domain link, dan nada pesan pada setiap email. Tandai mana yang AMAN dan mana yang PHISHING!",
+      "hints": [
+        "Perhatikan typosquatting pada domain pengirim (misalnya 'target-c0rp.lab' memakai angka nol '0', bukan huruf 'o').",
+        "Waspadai email yang memaksa urgensi ekstrem ('akun diblokir dalam 1 jam!') atau lampiran .exe / .scr.",
+        "Email #1 dan #4 berasal dari domain resmi target-corp.lab dengan link internal yang valid."
+      ],
+      "virtualFiles": {
+        "phishing_checklist.txt": "=== INDIKATOR PHISHING ===\n1. Domain mirip (Typosquatting): micr0soft.com, target-c0rp.lab\n2. Urgensi Palsu: 'Segera klik dalam 10 menit!'\n3. Link tujuan tidak sesuai teks tombol\n4. Meminta password/OTP lewat form eksternal"
+      },
+      "emails": [
+        {
+          "id": "email_1",
+          "from": "hr@target-corp.lab",
+          "replyTo": "hr@target-corp.lab",
+          "subject": "Jadwal Townhall Bulanan Tim IT",
+          "date": "09:15 WIB",
+          "body": "Halo tim, rapat townhall bulanan akan diadakan Jumat pukul 14.00 WIB di ruang meeting utama atau melalui portal intranet resmi https://intranet.target-corp.lab/events.",
+          "linkPreview": "https://intranet.target-corp.lab/events",
+          "isPhishing": false,
+          "reason": "Domain pengirim dan URL tujuan sama-sama resmi (target-corp.lab) serta tidak meminta kredensial."
+        },
+        {
+          "id": "email_2",
+          "from": "security-alert@target-c0rp.lab",
+          "replyTo": "attacker-drop@mail-ru-temp.lab",
+          "subject": "URGENT: Akun Anda Akan Dihapus dalam 30 Menit!",
+          "date": "09:42 WIB",
+          "body": "Sistem mendeteksi login ilegal. Segera verifikasi password dan kode OTP Anda di link berikut atau akun Anda dihapus permanen!",
+          "linkPreview": "http://verify-login.target-c0rp.lab.evil-auth.xyz/reset",
+          "isPhishing": true,
+          "reason": "Typosquatting ('target-c0rp.lab'), Reply-To mencurigakan, urgensi palsu, dan link menuju domain eksternal."
+        },
+        {
+          "id": "email_3",
+          "from": "payroll-bonus@hr-benefit-claim.lab",
+          "replyTo": "payroll-bonus@hr-benefit-claim.lab",
+          "subject": "Klaim Bonus Akhir Tahun - Buka Lampiran",
+          "date": "10:05 WIB",
+          "body": "Selamat! Anda mendapatkan bonus khusus. Silakan unduh dan jalankan file Slip_Bonus_2026.pdf.exe untuk melihat rincian nominal.",
+          "linkPreview": "Lampiran: Slip_Bonus_2026.pdf.exe (1.4 MB)",
+          "isPhishing": true,
+          "reason": "Ekstensi ganda berbahaya (.pdf.exe) dan dikirim dari domain luar yang tidak dikenal."
+        },
+        {
+          "id": "email_4",
+          "from": "it-helpdesk@target-corp.lab",
+          "replyTo": "it-helpdesk@target-corp.lab",
+          "subject": "Pengingat Pembaruan Sertifikat VPN",
+          "date": "10:30 WIB",
+          "body": "Halo rekan-rekan, mohon perbarui konfigurasi VPN melalui aplikasi Company Portal di perangkat masing-masing sebelum akhir minggu. Hubungi ekstensi 104 jika butuh bantuan.",
+          "linkPreview": "Tidak ada tautan eksternal",
+          "isPhishing": false,
+          "reason": "Domain resmi target-corp.lab, mengarahkan ke prosedur internal standar tanpa meminta password."
+        },
+        {
+          "id": "email_5",
+          "from": "ceo.office@freemail-pub.lab",
+          "replyTo": "ceo.office@freemail-pub.lab",
+          "subject": "Re: Tolong Belikan Voucher Hadiah Rahasia",
+          "date": "11:12 WIB",
+          "body": "Andar, saya sedang rapat penting dan tidak bisa ditelepon. Tolong belikan 5 voucher gift card senilai 1 juta sekarang dan kirim fotonya ke email ini. Rahasia ya!",
+          "linkPreview": "Pengirim menggunakan Gmail pribadi mengatasnamakan CEO",
+          "isPhishing": true,
+          "reason": "CEO Fraud / Business Email Compromise (BEC): memakai email gratisan, meminta kerahasiaan, dan transaksi mendadak."
+        }
+      ],
+      "mitigation": {
+        "title": "Pelajaran & Cara Mitigasi: Pertahanan Social Engineering",
+        "summary": "Serangan phishing menargetkan psikologi manusia (rasa takut, serakah, atau kepatuhan terhadap atasan), bukan hanya celah teknis.",
+        "steps": [
+          "Konfigurasikan SPF, DKIM, dan DMARC pada DNS perusahaan untuk memblokir spoofing email domain resmi.",
+          "Selalu verifikasi permintaan sensitif (transfer dana/password) melalui kanal komunikasi kedua (telepon/chat internal).",
+          "Lakukan pelatihan simulasi phishing rutin dan terapkan ekstensi/sandbox email untuk memblokir lampiran eksekusi (.exe, .bat, macro)."
+        ]
+      }
+    },
+    {
+      "id": 5,
+      "code": "LVL-05",
+      "title": "FINAL BOSS: Capture The Flag",
+      "subtitle": "Temukan 3 Flag Tersembunyi (Source, Log, Steganography)",
+      "xpReward": 250,
+      "badge": {
+        "id": "ctf_champion",
+        "name": "CTF Champion",
+        "icon": "trophy",
+        "desc": "Menaklukkan Final Boss CTF dengan menemukan seluruh flag di source code, log, dan steganografi."
+      },
+      "briefing": "Misi terakhir, Andar! Sebagai ujian kelulusan menjadi Ethical Hacker penuh di AegisSec Lab, temukan 3 FLAG tersembunyi di dalam: (1) Kode sumber halaman web, (2) File log server, dan (3) Gambar bukti digital (steganography simulasi).",
+      "hints": [
+        "Ketik 'ls' di terminal untuk melihat semua artefak CTF: page_source.html, server_access.log, dan evidence.png.",
+        "Gunakan 'cat page_source.html' dan 'cat server_access.log' untuk mencari pola FLAG{...}.",
+        "Untuk gambar evidence.png, jalankan perintah 'stegocheck evidence.png' di terminal atau klik tombol 'Analisis Steganografi' di panel Lab!"
+      ],
+      "virtualFiles": {
+        "page_source.html": "<!DOCTYPE html>\n<html>\n<head><title>AegisSec Vault</title></head>\n<body>\n  <h1>Restricted Lab Vault</h1>\n  <p>Status: Encrypted</p>\n  <!-- TODO Dev: hapus komentar ini sebelum rilis! FLAG{view_source_is_just_the_beginning} -->\n</body>\n</html>",
+        "server_access.log": "10.10.14.5 - - [12/Dec/2026:08:01:12] \"GET /index.html HTTP/1.1\" 200 1024\n10.10.14.8 - - [12/Dec/2026:08:04:45] \"POST /api/login HTTP/1.1\" 401 312\n10.10.14.99 - - [12/Dec/2026:08:11:03] \"GET /debug?token=FLAG{log_analysis_reveals_the_truth} HTTP/1.1\" 200 512\n10.10.14.5 - - [12/Dec/2026:08:15:20] \"GET /assets/evidence.png HTTP/1.1\" 200 48201",
+        "evidence.png": "[BINARY IMAGE DATA - Gunakan perintah 'stegocheck evidence.png' untuk memeriksa metadata & LSB]"
+      },
+      "stegoData": {
+        "evidence.png": {
+          "filename": "evidence.png",
+          "dimensions": "640x480 PNG",
+          "exifComment": "AegisSec Digital Forensics Lab",
+          "lsbPayload": "FLAG{stego_hidden_in_plain_pixels}"
+        }
+      },
+      "challenge": {
+        "type": "multi-input",
+        "fields": [
+          {
+            "id": "flag1",
+            "label": "Flag 1 (dari Kode Sumber Halaman)",
+            "placeholder": "FLAG{...}",
+            "answer": "FLAG{view_source_is_just_the_beginning}"
+          },
+          {
+            "id": "flag2",
+            "label": "Flag 2 (dari File Log Server)",
+            "placeholder": "FLAG{...}",
+            "answer": "FLAG{log_analysis_reveals_the_truth}"
+          },
+          {
+            "id": "flag3",
+            "label": "Flag 3 (dari Steganografi Gambar)",
+            "placeholder": "FLAG{...}",
+            "answer": "FLAG{stego_hidden_in_plain_pixels}"
+          }
+        ]
+      },
+      "mitigation": {
+        "title": "Pelajaran & Cara Mitigasi: Kebocoran Artefak & Forensik",
+        "summary": "Rahasia sistem sering kali bocor bukan karena enkripsi yang lemah, melainkan karena kelalaian menyimpan token di komentar kode, URL log, atau metadata file.",
+        "steps": [
+          "Gunakan proses build/minifikasi otomatis untuk menghapus komentar sensitif di kode sumber produksi dan jangan pernah menaruh secret key di HTML/JS.",
+          "Jangan mengirimkan token atau kredensial melalui URL query string (GET) karena akan tercatat di access log server dan riwayat browser.",
+          "Lakukan sanitasi metadata (EXIF stripping) pada gambar yang diunggah pengguna dan pantau integritas file secara berkala."
+        ]
+      }
+    }
+  ]
+}
