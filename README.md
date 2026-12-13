@@ -1,6 +1,6 @@
 # ETHICAL HACKER: ZERO TO HERO
 
-> Game web ringan untuk latihan dasar ethical hacking lewat terminal simulasi di browser. Isinya 5 skenario lab fiktif (Recon, SQLi/XSS, Cracking, Phishing, dan CTF) yang fokus ke cara menutup celahnya, bukan cuma eksploitasi.
+> Game web ringan untuk latihan dasar ethical hacking lewat terminal simulasi di browser. Isinya 6 skenario lab fiktif (Recon, SQLi/XSS, Cracking, Phishing, CTF, dan API Security/IDOR) yang fokus ke cara menutup celahnya, bukan cuma eksploitasi.
 
 <!-- TODO: Ganti link di bawah setelah repo di-deploy ke GitHub Pages dan file preview.png ditambahkan ke root repo -->
 [Live Demo (Belum Di-deploy)](https://andarmax.github.io/ethical-hacker-zero-to-hero/) | [Portofolio](https://andarmax.github.io/)
@@ -9,18 +9,19 @@
 
 ## Kenapa Game Ini Dibuat
 
-ETHICAL HACKER: ZERO TO HERO adalah game simulasi cybersecurity berbasis web yang saya buat sebagai proyek latihan sekaligus portofolio. Idenya simpel: saya ingin bikin media belajar keamanan web yang interaktif tanpa perlu install VM atau setup lab Docker yang berat. Pemain diajak menyelesaikan 5 skenario audit legal di lingkungan fiktif. Mulai dari footprinting, simulasi SQLi/XSS, password cracking, identifikasi phishing, sampai CTF, lengkap dengan pembahasan cara memperbaikinya dari sisi kode.
+ETHICAL HACKER: ZERO TO HERO adalah game simulasi cybersecurity berbasis web yang saya buat sebagai proyek latihan sekaligus portofolio. Idenya simpel: saya ingin bikin media belajar keamanan web yang interaktif tanpa perlu install VM atau setup lab Docker yang berat. Pemain diajak menyelesaikan 6 skenario audit legal di lingkungan fiktif. Mulai dari footprinting, simulasi SQLi/XSS, password cracking, identifikasi phishing, sampai CTF, lengkap dengan pembahasan cara memperbaikinya dari sisi kode.
 
 Kebanyakan tutorial hacking cuma nunjukin cara nembus sistem, tapi lupa bahas gimana developer harus nambal bug-nya. Di proyek ini, setiap misi baru dianggap selesai kalau pemain juga paham cara mitigasinya.
 
 ## Fitur Utama
 
-- **5 Misi Campaign Bertahap:**
+- **6 Misi Campaign Bertahap:**
   1. **LVL-01 Recon & OSINT:** `whois`, port & subdomain scanning pada `target-corp.lab`, dan analisis data OSINT karyawan.
   2. **LVL-02 Web Hacking:** Simulasi aman payload SQL Injection & XSS beserta kuis pemilihan mitigasi kode.
   3. **LVL-03 Password Cracking:** Simulasi dictionary attack terhadap hash buatan.
   4. **LVL-04 Social Engineering Defense:** Analisis 5 email masuk untuk membedakan email resmi dan phishing.
   5. **LVL-05 Final Boss CTF:** Pencarian 3 flag tersembunyi di kode sumber HTML, file log server, dan steganography gambar.
+  6. **LVL-06 API Security & IDOR:** Audit endpoint `/api/profile` dengan `curl` simulasi dan mitigasi otorisasi server.
 - **Terminal Virtual Interaktif:** Mendukung perintah `help`, `ls`, `cat`, `whois`, `scan`, `nmap --help`, `crack`, `stegocheck`, `whoami`, dan `clear`, lengkap dengan command history (`ArrowUp`/`ArrowDown`), quick command dinamis per level, serta pesan error edukatif.
 - **Sistem Gamifikasi & Sertifikat:** Kumpulkan XP dan naikkan pangkat dari Script Kiddie hingga Master, kumpulkan koleksi Badge, pantau Leaderboard lokal (`localStorage`), gunakan tombol Hint otomatis setelah 30 detik, dan unduh **Sertifikat Kelulusan PNG** (HTML5 Canvas) setelah menamatkan LVL-05.
 - **UI Cyber & Audio:** Tema gelap `#050a08` dengan aksen neon `#00ff88`, font JetBrains Mono + Inter, efek Matrix rain, toggle mode gelap/terang, serta efek suara ketikan Web Audio API dengan tombol mute.
