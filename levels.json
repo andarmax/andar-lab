@@ -3,11 +3,31 @@
   "protagonist": "Andar",
   "agency": "AegisSec Lab",
   "ranks": [
-    { "name": "Script Kiddie", "minXp": 0, "color": "#94a3b8" },
-    { "name": "Junior Pentester", "minXp": 100, "color": "#38bdf8" },
-    { "name": "Security Analyst", "minXp": 250, "color": "#a78bfa" },
-    { "name": "Ethical Hacker", "minXp": 450, "color": "#00ff88" },
-    { "name": "Master", "minXp": 700, "color": "#fbbf24" }
+    {
+      "name": "Script Kiddie",
+      "minXp": 0,
+      "color": "#94a3b8"
+    },
+    {
+      "name": "Junior Pentester",
+      "minXp": 100,
+      "color": "#38bdf8"
+    },
+    {
+      "name": "Security Analyst",
+      "minXp": 250,
+      "color": "#a78bfa"
+    },
+    {
+      "name": "Ethical Hacker",
+      "minXp": 450,
+      "color": "#00ff88"
+    },
+    {
+      "name": "Master",
+      "minXp": 700,
+      "color": "#fbbf24"
+    }
   ],
   "ethicsRules": [
     {
@@ -127,9 +147,18 @@
             "id": "sqli_fix",
             "prompt": "1. Bagaimana cara terbaik memperbaiki celah SQL Injection pada login.php?",
             "options": [
-              { "value": "a", "text": "Menghapus kata 'SELECT' menggunakan str_replace biasa" },
-              { "value": "b", "text": "Menggunakan Parameterized Queries / Prepared Statements" },
-              { "value": "c", "text": "Menyembunyikan form login dengan CSS display: none" }
+              {
+                "value": "a",
+                "text": "Menghapus kata 'SELECT' menggunakan str_replace biasa"
+              },
+              {
+                "value": "b",
+                "text": "Menggunakan Parameterized Queries / Prepared Statements"
+              },
+              {
+                "value": "c",
+                "text": "Menyembunyikan form login dengan CSS display: none"
+              }
             ],
             "answer": "b"
           },
@@ -137,9 +166,18 @@
             "id": "xss_fix",
             "prompt": "2. Bagaimana cara mencegah serangan XSS pada kolom komentar?",
             "options": [
-              { "value": "a", "text": "Menggunakan textContent / HTML Output Encoding + Content Security Policy (CSP)" },
-              { "value": "b", "text": "Mengubah warna teks komentar menjadi hijau" },
-              { "value": "c", "text": "Menggunakan innerHTML tanpa validasi agar lebih cepat" }
+              {
+                "value": "a",
+                "text": "Menggunakan textContent / HTML Output Encoding + Content Security Policy (CSP)"
+              },
+              {
+                "value": "b",
+                "text": "Mengubah warna teks komentar menjadi hijau"
+              },
+              {
+                "value": "c",
+                "text": "Menggunakan innerHTML tanpa validasi agar lebih cepat"
+              }
             ],
             "answer": "a"
           }
@@ -364,6 +402,84 @@
           "Gunakan proses build/minifikasi otomatis untuk menghapus komentar sensitif di kode sumber produksi dan jangan pernah menaruh secret key di HTML/JS.",
           "Jangan mengirimkan token atau kredensial melalui URL query string (GET) karena akan tercatat di access log server dan riwayat browser.",
           "Lakukan sanitasi metadata (EXIF stripping) pada gambar yang diunggah pengguna dan pantau integritas file secara berkala."
+        ]
+      }
+    },
+    {
+      "id": 6,
+      "code": "LVL-06",
+      "title": "API Security & IDOR",
+      "subtitle": "Audit Endpoint /api/profile & Mitigasi Otorisasi",
+      "xpReward": 200,
+      "badge": {
+        "id": "api_guardian",
+        "name": "API Guardian",
+        "icon": "lock",
+        "desc": "Berhasil menemukan celah IDOR pada API dan memilih mitigasi otorisasi server."
+      },
+      "briefing": "Tim backend merilis endpoint baru /api/profile?id=101. Uji akses endpoint simulasi lewat terminal dengan 'curl /api/profile?id=102' dan baca 'cat api_audit.txt', lalu pilih perbaikan otorisasi yang tepat.",
+      "hints": [
+        "Jalankan 'curl /api/profile?id=101' lalu bandingkan dengan 'curl /api/profile?id=102' di terminal.",
+        "Ketik 'cat api_audit.txt' untuk melihat potongan kode backend yang bermasalah.",
+        "Celah ini adalah IDOR: server wajib mengecek kepemilikan (req.user.id === targetId) dari token/session sebelum mengirim data."
+      ],
+      "virtualFiles": {
+        "api_audit.txt": "=== AUDIT KODE BACKEND (profileController.js) ===\napp.get('/api/profile', (req, res) => {\n  const user = db.findById(req.query.id); // BUG: Tidak ada cek req.user.id === req.query.id!\n  res.json(user);\n});"
+      },
+      "apiEndpoints": {
+        "/api/profile?id=101": "{\n  \"id\": 101,\n  \"user\": \"andar\",\n  \"role\": \"intern\",\n  \"status\": \"OK (Akun Anda sendiri)\"\n}",
+        "/api/profile?id=102": "{\n  \"id\": 102,\n  \"user\": \"surya_admin\",\n  \"role\": \"superadmin\",\n  \"apiKey\": \"LAB_KEY_9921_DUMMY\",\n  \"warning\": \"BOCOR (IDOR)! Data akun lain terbuka tanpa cek otorisasi.\"\n}"
+      },
+      "challenge": {
+        "type": "quiz-mitigation",
+        "questions": [
+          {
+            "id": "idor_type",
+            "prompt": "1. Celah apa yang terjadi ketika mengubah ?id=101 menjadi ?id=102 langsung menampilkan data admin?",
+            "options": [
+              {
+                "value": "a",
+                "text": "IDOR (Insecure Direct Object Reference) / Broken Access Control"
+              },
+              {
+                "value": "b",
+                "text": "Cross-Site Request Forgery (CSRF)"
+              },
+              {
+                "value": "c",
+                "text": "DNS Cache Poisoning"
+              }
+            ],
+            "answer": "a"
+          },
+          {
+            "id": "idor_fix",
+            "prompt": "2. Bagaimana cara terbaik memperbaiki celah tersebut di sisi backend?",
+            "options": [
+              {
+                "value": "a",
+                "text": "Menyembunyikan parameter id dengan Base64 di frontend"
+              },
+              {
+                "value": "b",
+                "text": "Memverifikasi kepemilikan (req.user.id === targetId) dari session/JWT di server, atau memakai UUID acak disertai cek otorisasi"
+              },
+              {
+                "value": "c",
+                "text": "Mengubah method GET menjadi POST tanpa validasi token"
+              }
+            ],
+            "answer": "b"
+          }
+        ]
+      },
+      "mitigation": {
+        "title": "Pelajaran & Cara Mitigasi: API Security & IDOR",
+        "summary": "Jangan pernah mengandalkan ID berurutan atau parameter dari klien sebagai bukti hak akses. Otorisasi wajib dicek ulang di server pada setiap request.",
+        "steps": [
+          "Selalu ambil identitas pengguna dari session atau JWT yang terverifikasi di server (req.user.id), lalu cocokkan dengan pemilik resource.",
+          "Gunakan prinsip Least Privilege: kembalikan hanya field yang memang dibutuhkan klien, jangan kirim secret/apiKey di response profil.",
+          "Tambahkan automated authorization test untuk setiap endpoint baru sebelum rilis ke production."
         ]
       }
     }

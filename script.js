@@ -15,7 +15,8 @@
     2: ['cat web_audit.txt', 'ls', 'help'],
     3: ['ls', 'cat hashes.txt', 'crack lab_hash_4b7e1d02_backup', 'help'],
     4: ['ls', 'cat phishing_checklist.txt', 'help'],
-    5: ['ls', 'cat page_source.html', 'cat server_access.log', 'stegocheck evidence.png', 'help']
+    5: ['ls', 'cat page_source.html', 'cat server_access.log', 'stegocheck evidence.png', 'help'],
+    6: ['curl /api/profile?id=101', 'curl /api/profile?id=102', 'cat api_audit.txt', 'help']
   };
 
   let gameData = null;
@@ -246,7 +247,7 @@
 
     if (rankBadge) rankBadge.textContent = currentRank.name;
     if (xpText) xpText.textContent = `${state.xp} XP`;
-    if (xpBar) xpBar.style.width = `${Math.min(100, Math.round((state.xp / 850) * 100))}%`;
+    if (xpBar) xpBar.style.width = `${Math.min(100, Math.round((state.xp / 1050) * 100))}%`;
     if (completedCount) completedCount.textContent = `${state.completedLevels.length}/${gameData.levels.length}`;
     if (badgeCount) badgeCount.textContent = `${state.badges.length}/${gameData.levels.length}`;
 
@@ -578,8 +579,8 @@
     const container = document.getElementById('challengeContainer');
     if (!container) return;
 
-    if (levelData.id === 2) {
-      container.innerHTML = `
+    if (levelData.challenge && levelData.challenge.type === 'quiz-mitigation') {
+      const webSandboxHtml = levelData.id === 2 ? `
         <div class="space-y-3 border-b border-slate-200 dark:border-cyber-border pb-4">
           <h4 class="text-xs font-mono-code uppercase text-cyan-600 dark:text-cyber-cyan">Sandbox Web Lab: dev.target-corp.lab</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -596,7 +597,9 @@
               <div id="simXssResult" class="text-[11px] font-mono-code text-slate-500"></div>
             </div>
           </div>
-        </div>
+        </div>` : '';
+      container.innerHTML = `
+        ${webSandboxHtml}
         <form id="challengeForm" class="space-y-4">
           <h4 class="text-xs font-mono-code uppercase text-emerald-600 dark:text-cyber-neon">Pilih Cara Perbaikan (Mitigasi)</h4>
           ${levelData.challenge.questions.map(question => `
@@ -618,6 +621,7 @@
         </form>
       `;
 
+      if (levelData.id === 2) {
       document.getElementById('testSqliBtn').addEventListener('click', () => {
         const inputValue = document.getElementById('simSqliInput').value;
         const outputElement = document.getElementById('simSqliResult');
@@ -639,6 +643,7 @@
         }
         playKeyClick();
       });
+      }
 
       document.getElementById('challengeForm').addEventListener('submit', event => {
         event.preventDefault();
@@ -906,7 +911,7 @@
       nextLevelBtn.classList.remove('hidden');
       nextLevelBtn.textContent = `Lanjut ke ${nextLevelData.code} →`;
       nextLevelBtn.onclick = () => loadLevel(nextLevelData.id);
-      if (downloadCertBtn) downloadCertBtn.classList.add('hidden');
+      if (downloadCertBtn) downloadCertBtn.classList.toggle('hidden', levelData.id < 5);
     } else {
       nextLevelBtn.textContent = '🏆 Semua Misi Tamat! Lihat Leaderboard';
       nextLevelBtn.onclick = () => { window.location.href = 'index.html'; };
@@ -931,6 +936,31 @@
     }
 
     terminalInput.addEventListener('keydown', event => {
+      if (event.key === 'Tab') {
+        event.preventDefault();
+        const currentVal = terminalInput.value;
+        const parts = currentVal.split(/\s+/);
+        const availableCmds = ['help', 'ls', 'cat', 'whois', 'scan', 'nmap', 'crack', 'stegocheck', 'curl', 'whoami', 'clear'];
+        const currentLevel = gameData && gameData.levels.find(level => level.id === currentLevelId);
+        if (parts.length <= 1) {
+          const match = availableCmds.find(c => c.startsWith(parts[0].toLowerCase()));
+          if (match) terminalInput.value = match + ' ';
+        } else {
+          const cmd = parts[0].toLowerCase();
+          const argPrefix = parts[1] || '';
+          let candidates = [];
+          if (cmd === 'cat' || cmd === 'stegocheck') {
+            candidates = Object.keys((currentLevel && currentLevel.virtualFiles) || {});
+          } else if (cmd === 'whois' || cmd === 'scan') {
+            candidates = ['target-corp.lab', 'dev.target-corp.lab'];
+          } else if (cmd === 'curl') {
+            candidates = ['/api/profile?id=101', '/api/profile?id=102'];
+          }
+          const match = candidates.find(item => item.startsWith(argPrefix));
+          if (match) terminalInput.value = `${parts[0]} ${match}`;
+        }
+        return;
+      }
       playKeyClick();
       if (event.key === 'ArrowUp') {
         event.preventDefault();
@@ -991,6 +1021,7 @@
   nmap --help         : Penjelasan edukatif tentang tool Nmap
   crack [hash]        : Simulasi dictionary attack pada hash lab
   stegocheck [file]   : Cek metadata & steganografi gambar lab
+  curl [endpoint]     : Simulasi request API lab (contoh: curl /api/profile?id=101)
   whoami              : Menampilkan identitas agen & rank saat ini
   clear               : Membersihkan layar terminal`
         );
@@ -1115,6 +1146,23 @@ LSB Payload  : ${stegoResult.lsbPayload}`, 'text-cyber-cyan font-bold'
         } else {
           playErrorSound();
           appendTerminalLine(`[Error] File "${commandArg}" tidak memiliki data steganografi di level ini.`, 'text-rose-400');
+        }
+        break;
+      }
+
+      case 'curl': {
+        if (!commandArg) {
+          playErrorSound();
+          appendTerminalLine('[Edukasi] Sertakan endpoint API lab. Contoh: curl /api/profile?id=101', 'text-amber-400');
+          return;
+        }
+        const apiLevel = gameData.levels.find(level => level.id === 6);
+        const apiResponse = apiLevel && apiLevel.apiEndpoints && apiLevel.apiEndpoints[commandArg];
+        if (apiResponse) {
+          appendTerminalLine(apiResponse, commandArg.includes('102') ? 'text-amber-300' : 'text-cyber-neon');
+        } else {
+          playErrorSound();
+          appendTerminalLine(`[Lab API] Endpoint "${commandArg}" tidak ditemukan. Coba: curl /api/profile?id=101`, 'text-rose-400');
         }
         break;
       }
