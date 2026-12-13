@@ -775,20 +775,145 @@
     showMitigation(levelData);
   }
 
+  function generateAndDownloadCertificate() {
+    const canvas = document.getElementById('certificateCanvas');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const width = canvas.width;
+    const height = canvas.height;
+    const agentName = (state.playerName || 'Andar').trim();
+    const currentRank = getRank(state.xp).name;
+    const dateLabel = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    const certId = `AEGIS-${new Date().getFullYear()}-${state.xp}-${agentName.slice(0, 3).toUpperCase()}`;
+
+    // Latar belakang gelap & grid cyber halus
+    ctx.fillStyle = '#050a08';
+    ctx.fillRect(0, 0, width, height);
+
+    ctx.strokeStyle = 'rgba(0, 255, 136, 0.06)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < width; x += 40) {
+      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, height); ctx.stroke();
+    }
+    for (let y = 0; y < height; y += 40) {
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(width, y); ctx.stroke();
+    }
+
+    // Bingkai ganda neon & sudut amber
+    ctx.strokeStyle = '#17382b';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(28, 28, width - 56, height - 56);
+
+    ctx.strokeStyle = '#00ff88';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(42, 42, width - 84, height - 84);
+
+    // Header sertifikat
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#00e5ff';
+    ctx.font = 'bold 18px "JetBrains Mono", monospace';
+    ctx.fillText('AEGISSEC VIRTUAL CYBER LAB  •  CERTIFICATE OF COMPLETION', width / 2, 115);
+
+    ctx.fillStyle = '#f59e0b';
+    ctx.font = 'bold 42px Inter, sans-serif';
+    ctx.fillText('ETHICAL HACKER: ZERO TO HERO', width / 2, 185);
+
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '20px Inter, sans-serif';
+    ctx.fillText('Diberikan secara resmi kepada agen:', width / 2, 260);
+
+    // Nama penerima
+    ctx.fillStyle = '#00ff88';
+    ctx.font = 'bold 54px "JetBrains Mono", monospace';
+    ctx.fillText(agentName, width / 2, 335);
+
+    ctx.strokeStyle = '#17382b';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(300, 358);
+    ctx.lineTo(width - 300, 358);
+    ctx.stroke();
+
+    // Deskripsi pencapaian
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = '20px Inter, sans-serif';
+    ctx.fillText('Telah menyelesaikan seluruh 5 misi simulasi audit keamanan legal:', width / 2, 415);
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '17px "JetBrains Mono", monospace';
+    ctx.fillText('Recon & OSINT  •  Web Hacking (SQLi/XSS)  •  Password Cracking  •  Phishing Defense  •  Final Boss CTF', width / 2, 450);
+
+    // Kotak statistik
+    const stats = [
+      { label: 'RANK AKHIR', value: currentRank },
+      { label: 'TOTAL XP', value: `${state.xp} XP` },
+      { label: 'MISI SELESAI', value: `${state.completedLevels.length}/5` },
+      { label: 'TANGGAL', value: dateLabel }
+    ];
+    const boxWidth = 230;
+    const boxGap = 24;
+    const startX = (width - (boxWidth * 4 + boxGap * 3)) / 2;
+    stats.forEach((stat, idx) => {
+      const bx = startX + idx * (boxWidth + boxGap);
+      ctx.fillStyle = '#0a1410';
+      ctx.fillRect(bx, 505, boxWidth, 100);
+      ctx.strokeStyle = '#17382b';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(bx, 505, boxWidth, 100);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 13px "JetBrains Mono", monospace';
+      ctx.fillText(stat.label, bx + boxWidth / 2, 540);
+
+      ctx.fillStyle = '#00ff88';
+      ctx.font = 'bold 20px "JetBrains Mono", monospace';
+      ctx.fillText(stat.value, bx + boxWidth / 2, 578);
+    });
+
+    // Footer & ID lokal
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '14px "JetBrains Mono", monospace';
+    ctx.fillText(`Verification ID: ${certId}`, 75, 715);
+
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = 'bold 16px Inter, sans-serif';
+    ctx.fillText('Andar — AegisSec Lab Director', width - 75, 700);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '13px "JetBrains Mono", monospace';
+    ctx.fillText('100% Client-Side Educational Simulation', width - 75, 722);
+
+    // Unduh hasil render sebagai PNG
+    const downloadLink = document.createElement('a');
+    const safeSlug = agentName.toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'agen';
+    downloadLink.download = `sertifikat-ethical-hacker-${safeSlug}.png`;
+    downloadLink.href = canvas.toDataURL('image/png');
+    downloadLink.click();
+
+    playSuccessSound();
+    showToast('🎓 Sertifikat PNG berhasil dibuat dan diunduh!');
+  }
+
   function showMitigation(levelData) {
     const mitigationCard = document.getElementById('mitigationCard');
     document.getElementById('mitigationTitle').textContent = levelData.mitigation.title;
     document.getElementById('mitigationSummary').textContent = levelData.mitigation.summary;
     document.getElementById('mitigationSteps').innerHTML = levelData.mitigation.steps.map(step => `<li>${escapeHTML(step)}</li>`).join('');
     const nextLevelBtn = document.getElementById('nextLevelBtn');
+    const downloadCertBtn = document.getElementById('downloadCertBtn');
     const nextLevelData = gameData.levels.find(level => level.id === levelData.id + 1);
     if (nextLevelData) {
       nextLevelBtn.classList.remove('hidden');
       nextLevelBtn.textContent = `Lanjut ke ${nextLevelData.code} →`;
       nextLevelBtn.onclick = () => loadLevel(nextLevelData.id);
+      if (downloadCertBtn) downloadCertBtn.classList.add('hidden');
     } else {
       nextLevelBtn.textContent = '🏆 Semua Misi Tamat! Lihat Leaderboard';
       nextLevelBtn.onclick = () => { window.location.href = 'index.html'; };
+      if (downloadCertBtn) {
+        downloadCertBtn.classList.remove('hidden');
+        downloadCertBtn.onclick = generateAndDownloadCertificate;
+      }
     }
     mitigationCard.classList.remove('hidden');
   }

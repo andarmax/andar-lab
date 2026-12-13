@@ -5,8 +5,7 @@
 <!-- TODO: Ganti link di bawah setelah repo di-deploy ke GitHub Pages dan file preview.png ditambahkan ke root repo -->
 [Live Demo (Belum Di-deploy)](https://andarmax.github.io/ethical-hacker-zero-to-hero/) | [Portofolio](https://andarmax.github.io/)
 
-<!-- TODO: Tambahkan screenshot asli ke ./preview.png sebelum membuka komentar gambar ini -->
-<!-- ![Preview Ethical Hacker Zero to Hero](./preview.png) -->
+![Preview Ethical Hacker Zero to Hero](./preview.png)
 
 ## Kenapa Game Ini Dibuat
 
@@ -23,7 +22,7 @@ Kebanyakan tutorial hacking cuma nunjukin cara nembus sistem, tapi lupa bahas gi
   4. **LVL-04 Social Engineering Defense:** Analisis 5 email masuk untuk membedakan email resmi dan phishing.
   5. **LVL-05 Final Boss CTF:** Pencarian 3 flag tersembunyi di kode sumber HTML, file log server, dan steganography gambar.
 - **Terminal Virtual Interaktif:** Mendukung perintah `help`, `ls`, `cat`, `whois`, `scan`, `nmap --help`, `crack`, `stegocheck`, `whoami`, dan `clear`, lengkap dengan command history (`ArrowUp`/`ArrowDown`), quick command dinamis per level, serta pesan error edukatif.
-- **Sistem Gamifikasi:** Kumpulkan XP dan naikkan pangkat dari Script Kiddie hingga Master, kumpulkan koleksi Badge, pantau Leaderboard lokal (`localStorage`), dan gunakan tombol Hint yang aktif otomatis setelah 30 detik.
+- **Sistem Gamifikasi & Sertifikat:** Kumpulkan XP dan naikkan pangkat dari Script Kiddie hingga Master, kumpulkan koleksi Badge, pantau Leaderboard lokal (`localStorage`), gunakan tombol Hint otomatis setelah 30 detik, dan unduh **Sertifikat Kelulusan PNG** (HTML5 Canvas) setelah menamatkan LVL-05.
 - **UI Cyber & Audio:** Tema gelap `#050a08` dengan aksen neon `#00ff88`, font JetBrains Mono + Inter, efek Matrix rain, toggle mode gelap/terang, serta efek suara ketikan Web Audio API dengan tombol mute.
 
 ## Keterbatasan Yang Saya Sadari

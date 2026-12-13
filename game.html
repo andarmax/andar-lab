@@ -129,6 +129,9 @@
           <button id="nextLevelBtn" type="button" class="px-4 py-2 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white dark:bg-cyber-neon dark:text-cyber-bg focus:outline-none focus:ring-2 focus:ring-cyber-neon">
             Lanjut ke Level Berikutnya →
           </button>
+          <button id="downloadCertBtn" type="button" class="hidden px-4 py-2 rounded-lg text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 focus:outline-none focus:ring-2 focus:ring-cyber-amber">
+            🎓 Unduh Sertifikat (PNG)
+          </button>
           <a href="index.html" class="px-4 py-2 rounded-lg text-xs font-medium border border-slate-300 dark:border-cyber-border focus:outline-none focus:ring-2 focus:ring-cyber-neon">
             Lihat Leaderboard
           </a>
@@ -170,6 +173,9 @@
       <a href="https://andarmax.github.io/" class="font-mono text-xs text-slate-400 hover:text-cyber-neon focus:outline-none focus:ring-2 focus:ring-cyber-neon rounded px-1">← Portofolio</a>
     </div>
   </footer>
+
+  <!-- Canvas tersembunyi untuk merender sertifikat kelulusan PNG secara client-side -->
+  <canvas id="certificateCanvas" width="1200" height="800" class="hidden" aria-hidden="true"></canvas>
 
   <!-- Toast Notification -->
   <div id="toastBox" class="fixed bottom-4 right-4 z-50 hidden max-w-sm rounded-xl border border-cyber-neon/60 bg-cyber-panel text-white px-4 py-3 shadow-2xl text-xs sm:text-sm font-mono-code"></div>
